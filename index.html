@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POLÉMICA VAR</title>
+    <link rel="icon" href="/assets/favicon/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/genfavicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/genfavicon-16.png">
+    <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles/index.css">
+    <link rel="stylesheet" href="/styles/navbar.css">
+    <link rel="stylesheet" href="/styles/overlay.css">
+    <link rel="stylesheet" href="/styles/login.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script type="module" src="/scripts/index.js"></script>
+</head>
+
+<body>
+
+    <div class="custom-overlay" id="customOverlay"></div>
+
+    <div class="contenido">
+        <div class="wrap">
+
+            <section class="bloque-portada">
+                <div class="cabecera-portada">
+                    <h1>Última jornada con polémica</h1>
+                    <p>En esta portada se muestran automáticamente todas las jugadas de la jornada más reciente
+                        registrada.</p>
+                </div>
+
+                <div id="ultimasJugadasContainer">
+                    <div class="caja-cargando">Cargando jugadas de la última jornada...</div>
+                </div>
+            </section>
+
+            <section class="bloque-resultados">
+                <div class="cabecera-resultados">
+                    <h1>Marcador global</h1>
+                    <p>Resumen acumulado tras las encuestas de las jugadas polémicas.</p>
+                </div>
+
+                <div class="marcador-wrap">
+                    <div id="marcadorGlobalContainer">
+                        <div class="marcador-global" id="marcadorGlobal">
+                            <div class="marcador-grid">
+
+                                <div class="equipo-panel barca">
+                                    <div class="equipo-head">
+                                        <img src="/assets/images/escudo-barcelona.png" class="escudo"
+                                            alt="Escudo FC Barcelona">
+                                        <div class="equipo-nombre">FC Barcelona</div>
+                                    </div>
+
+                                    <div class="subdatos">
+                                        <div class="mini-dato">
+                                            <span class="et">Total Penaltis</span>
+                                            <span class="vl" id="marcador-barca-penaltis">0</span>
+                                        </div>
+                                        <div class="mini-dato">
+                                            <span class="et">Total Rojas</span>
+                                            <span class="vl" id="marcador-barca-rojas">0</span>
+                                        </div>
+                                        <div class="mini-dato">
+                                            <span class="et">Total Goles</span>
+                                            <span class="vl" id="marcador-barca-goles">0</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="total-global-wrap">
+                                        <div class="total-global">
+                                            <span class="et">Total Global</span>
+                                            <span class="vl" id="marcador-barca-total">0</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="marcador-centro">
+                                    <div class="marcador-titulo">Marcador global</div>
+                                    <div class="score-box">
+                                        <div class="score" id="marcador-score-barca">0</div>
+                                        <div class="score-sep">-</div>
+                                        <div class="score" id="marcador-score-madrid">0</div>
+                                    </div>
+                                    <div class="score-leyenda">Balance global según resultados de las encuestas de las
+                                        jugadas polémicas</div>
+                                </div>
+
+                                <div class="equipo-panel madrid">
+                                    <div class="equipo-head">
+                                        <img src="/assets/images/escudo-madrid.png" class="escudo"
+                                            alt="Escudo Real Madrid">
+                                        <div class="equipo-nombre">Real Madrid</div>
+                                    </div>
+
+                                    <div class="subdatos">
+                                        <div class="mini-dato">
+                                            <span class="et">Total Penaltis</span>
+                                            <span class="vl" id="marcador-madrid-penaltis">0</span>
+                                        </div>
+                                        <div class="mini-dato">
+                                            <span class="et">Total Rojas</span>
+                                            <span class="vl" id="marcador-madrid-rojas">0</span>
+                                        </div>
+                                        <div class="mini-dato">
+                                            <span class="et">Total Goles</span>
+                                            <span class="vl" id="marcador-madrid-goles">0</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="total-global-wrap">
+                                        <div class="total-global">
+                                            <span class="et">Total Global</span>
+                                            <span class="vl" id="marcador-madrid-total">0</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="aviso-legal">
+                    POLÉMICA VAR es una plataforma independiente y neutral cuyo objetivo es analizar jugadas polémicas a
+                    través de la opinión de los usuarios.
+                    Los contenidos audiovisuales mostrados pertenecen a sus respectivos autores y son compartidos desde
+                    plataformas públicas. Esta web no almacena ni modifica dichos contenidos.
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <div id="modalImagen" class="modal-imagen">
+        <div class="modal-imagen-contenido">
+            <button class="cerrar-modal-imagen" type="button" id="cerrarModalImagen">×</button>
+            <div class="modal-imagen-lienzo" id="modalImagenLienzo">
+                <img id="modalImagenImg" alt="Imagen ampliada">
+            </div>
+            <div class="controles-modal-imagen">
+                <button class="zoom-btn" type="button" id="modalZoomMas">+</button>
+                <button class="zoom-btn" type="button" id="modalZoomMenos">−</button>
+                <button class="zoom-btn" type="button" id="modalZoomReset">100%</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/scripts/ui/navbar.js"></script>
+    
+    <script type="module" src="/scripts/ui/login.modal.js"></script>
+    <script type="module" src="/scripts/pages/home/modals.js"></script>
+    <script type="module" src="/scripts/pages/home/index.js"></script>
+
+</body>
+
+</html>

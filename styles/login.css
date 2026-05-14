@@ -1,0 +1,74 @@
+.login-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.92);
+    width: calc(100% - 30px);
+    max-width: 420px;
+    background: white;
+    border-radius: 18px;
+    z-index: 9000;
+    padding: 28px;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+.login-modal.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.login-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    border: none;
+    background: transparent;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.login-modal-content {
+    text-align: center;
+}
+
+.login-logo {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 14px;
+}
+
+.login-modal h2 {
+    margin: 0 0 10px;
+    font-size: 28px;
+}
+
+.login-modal p {
+    margin: 0 0 28px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.btn-google-login {
+    width: 100%;
+    height: 54px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.btn-google-login:hover {
+    background: #f7f7f7;
+}
